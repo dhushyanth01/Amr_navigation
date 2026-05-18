@@ -1,0 +1,18 @@
+slam_toolbox:
+  ros__parameters:
+    # System 
+    use_sim_time: true
+    odom_frame: "odom"
+    base_frame: "base_link"
+    map_frame: "map"
+
+    # Map Properties
+    resolution: 0.05
+    max_laser_range: 10.0
+    min_laser_range: 0.2
+    minimum_time_interval: 0.5
+    transform_publish_period: 0.05
+
+    # Graph Building Options
+    minimum_travel_distance: 0.5
+    minimum_travel_heading: 0.5

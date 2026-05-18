@@ -1,0 +1,52 @@
+ekf_filter_node:
+  ros__parameters:
+    # 1. The Heartbeat (How fast the loop runs)
+    frequency: 30.0
+
+    # 2. The Flattening (Tells the EKF to ignore the Z-axis since it's not a drone)
+    two_d_mode: true
+
+    # 3. The TF Tree Bones
+    publish_tf: true
+    map_frame: map
+    odom_frame: odom
+    base_link_frame: base_link
+    world_frame: odom
+
+    # ---------------------------------------------------------
+    # SENSOR 1: WHEEL ODOMETRY
+    # ---------------------------------------------------------
+    odom0: /odom
+    
+    # The 'H' Matrix Configuration for Wheels
+    # [X, Y, Z]
+    # [Roll, Pitch, Yaw]
+    # [X_vel, Y_vel, Z_vel]
+    # [Roll_vel, Pitch_vel, Yaw_vel]
+    # [X_accel, Y_accel, Z_accel]
+    odom0_config: [false, false, false,
+                   false, false, false,
+                   true,  false, false,
+                   false, false, true,
+                   false, false, false]
+    
+    # Trust the wheels less as time goes on (Differential Drive drifts!)
+    odom0_differential: false
+
+    # ---------------------------------------------------------
+    # SENSOR 2: IMU (Inner Ear)
+    # ---------------------------------------------------------
+    imu0: /imu
+    
+    # The 'H' Matrix Configuration for IMU
+    imu0_config: [false, false, false,
+                  false, false, false,
+                  false, false, false,
+                  false, false, true,
+                  true,  false, false]
+                  
+    # IMUs naturally drift, so we trust its relative changes, not absolute positioning
+    imu0_differential: true
+    
+    # Tell the EKF to strip out the constant 9.8m/s pull of Earth's gravity
+    imu0_remove_gravitational_acceleration: true
