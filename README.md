@@ -8,15 +8,6 @@
 Autonomous navigation, localization, and mapping stack for a simulated differential-drive warehouse Autonomous Mobile Robot (AMR). Built on **ROS 2 Humble**, **Nav2**, **SLAM Toolbox**, and **robot_localization** in **Gazebo Ignition (Fortress)**.
 
 ---
-
-## Demo
-
-<!-- Replace the placeholder below with a GIF or screenshot of RViz2 / Gazebo navigation -->
-> *Add a 10–15s GIF or screenshot here showing `slam_toolbox` mapping or Nav2 path execution in RViz2.*  
-> `![AMR Navigation Demo](docs/demo.gif)`
-
----
-
 ## System Architecture & Features
 
 | Component | Package / Algorithm | Implementation Details |
