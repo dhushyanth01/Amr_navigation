@@ -1,29 +1,51 @@
 # amr_navigation_sim
 
-This package contains the autonomous navigation and mapping stack for a simulated warehouse Autonomous Mobile Robot (AMR). It leverages the **ROS 2 Nav2** ecosystem and **SLAM Toolbox** to provide reliable path planning, obstacle avoidance, and environment mapping in Gazebo Ignition.
+![ROS 2 Humble](https://img.shields.io/badge/ROS_2-Humble-22314E?style=flat-square&logo=ros&logoColor=white)
+![Gazebo](https://img.shields.io/badge/Gazebo-Ignition_Fortress-F58220?style=flat-square&logo=gazebo&logoColor=white)
+![Nav2](https://img.shields.io/badge/Navigation-Nav2-1E3A8A?style=flat-square)
+![SLAM](https://img.shields.io/badge/SLAM-slam__toolbox-0F766E?style=flat-square)
 
-## 🚀 Key Features
-- **Asynchronous SLAM**: Configured using `slam_toolbox` to generate high-resolution occupancy grids of the warehouse environment.
-- **Sensor Fusion (EKF)**: Integrates simulated Odometry and IMU data via `robot_localization` to publish a stable `odom` $\rightarrow$ `base_link` transformation.
-- **Nav2 Autonomy Stack**: 
-  - **Global Planner**: Implementation of $A^*$ for optimal route generation.
-  - **Local Controller**: Task-aware DWA (Dynamic Window Approach) for dynamic obstacle avoidance.
-  - **Behavior Trees**: Standard recovery behaviors (spin, backup, wait) for robust navigation in narrow warehouse aisles.
-- **Custom Costmaps**: Tuned inflation layers and footprint polygons specific to differential-drive AMRs.
+Autonomous navigation, localization, and mapping stack for a simulated differential-drive warehouse Autonomous Mobile Robot (AMR). Built on **ROS 2 Humble**, **Nav2**, **SLAM Toolbox**, and **robot_localization** in **Gazebo Ignition (Fortress)**.
 
-## 🛠️ Prerequisites
-This autonomy stack requires the physical simulation and sensor bridge provided by the hardware interface repository. 
+---
 
-Please ensure you have cloned and built the companion package:
-- [amr_teleop](https://github.com/dhushyanth01/amr_teleop) *(Replace link if your teleop repo name is different)*
+## Demo
 
-**System Requirements:**
-- ROS 2 Humble
-- Gazebo Ignition (Fortress)
-- `nav2_bringup` and `slam_toolbox`
+<!-- Replace the placeholder below with a GIF or screenshot of RViz2 / Gazebo navigation -->
+> *Add a 10–15s GIF or screenshot here showing `slam_toolbox` mapping or Nav2 path execution in RViz2.*  
+> `![AMR Navigation Demo](docs/demo.gif)`
 
-## 🔧 Installation
+---
 
-1. Navigate to your ROS 2 workspace source directory:
-   ```bash
-   cd ~/ros2_ws/src
+## System Architecture & Features
+
+| Component | Package / Algorithm | Implementation Details |
+| :--- | :--- | :--- |
+| **Mapping (SLAM)** | `slam_toolbox` (Async) | Generates 2D occupancy grid maps of the warehouse environment in real time. |
+| **Sensor Fusion** | `robot_localization` (EKF) | Fuses simulated wheel odometry and IMU data to publish a filtered `odom -> base_link` transform. |
+| **Global Planner** | Nav2 (`A*`) | Computes optimal collision-free global paths across the warehouse map. |
+| **Local Controller** | Nav2 (`DWA`) | Dynamic Window Approach controller for smooth velocity tracking and dynamic obstacle avoidance. |
+| **Behavior Trees** | `nav2_bt_navigator` | Configured with recovery behaviors (`spin`, `backup`, `wait`) for reliable operation in narrow aisles. |
+| **Costmaps** | `nav2_costmap_2d` | Tuned inflation radius and custom footprint polygons tailored to differential-drive AMR kinematics. |
+
+---
+
+## Prerequisites
+
+### Companion Package
+This navigation stack depends on the robot description, Gazebo world, and sensor bridge provided by the companion repository:
+- [`amr_teleop`](https://github.com/dhushyanth01/amr_teleop) *(update this link if you rename the repository)*
+
+### System & ROS 2 Dependencies
+- **OS:** Ubuntu 22.04 LTS
+- **ROS 2:** Humble Hawksbill
+- **Simulator:** Gazebo Ignition (Fortress)
+
+Install the required ROS 2 packages:
+```bash
+sudo apt update && sudo apt install -y \
+  ros-humble-navigation2 \
+  ros-humble-nav2-bringup \
+  ros-humble-slam-toolbox \
+  ros-humble-robot-localization \
+  ros-humble-ros-gz
